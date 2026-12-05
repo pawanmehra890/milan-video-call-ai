@@ -1,0 +1,28 @@
+{
+  "name": "private-video-call",
+  "version": "1.0.0",
+  "description": "Private, peer-to-peer encrypted 1-on-1 video calling web app with camouflage mode, zero tracking, and instant Vercel deployment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  },
+  "keywords": [
+    "webrtc",
+    "video-call",
+    "p2p",
+    "private",
+    "peerjs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vercel": "^65.11.0"
+  }
+}
