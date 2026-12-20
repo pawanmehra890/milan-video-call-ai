@@ -1,25 +1,21 @@
-# 🔒 Milan (मिलन) — 1-on-1 Instant Video Call & AI Companion
+# 🔒 Milan (मिलन) — 1-on-1 Private P2P Video Calling App
 
-> **End-to-End P2P WebRTC Video Calling + Instant AI Companion Fallback (Local Ollama Qwen / Llama + Gemini Cloud Fallback)**
+> **Pure Peer-to-Peer WebRTC Video, Audio & Chat — Zero Video Recording, Zero Tracking.**
 
-Built for instant 1-on-1 video, audio, and disappearing text chat across desktop and mobile browsers, featuring WebRTC peer matching, voice interaction, and **Panic / Camouflage Mode**.
+Built for instant 1-on-1 video, voice, and disappearing text chat across desktop and mobile browsers, featuring WebRTC peer matching and **Panic / Camouflage Mode**.
 
 ---
 
 ## ✨ Key Features
 
 - **📹 1-Click Instant Video, Audio & Text Match**
-  - WebRTC PeerJS + MQTT signaling for direct Peer-to-Peer encrypted video/audio streams.
-  - Zero server video recording.
-- **🌸 Smart AI Companion Fallback (`POST /api/ai/chat`)**
-  - Seamless matchmaking fallback if no human stranger matches within ~3.5s.
-  - **Hybrid AI Router:** Uses **local Ollama** (`Qwen2.5` / `Qwen3` / `Llama3.2`) first with automatic **Google Gemini Flash** cloud fallback.
-  - Interactive **Browser TTS Female Voice** (`SpeechSynthesis`), live subtitles, and hands-free **Speech Recognition** mic input.
-  - GPU-composited avatar rendering (`0%` main-thread canvas reflow overhead).
+  - WebRTC PeerJS + MQTT signaling for direct Peer-to-Peer encrypted video and audio streams.
+  - Zero server video recording or chat persistence.
 - **🛡️ Panic / Camouflage Mode (`ESC` Key)**
-  - Instantly mutes mic, hides video feeds, and switches screen to neutral study notes; resume cleanly when ready.
-- **🔐 Authentication (`api/auth/*`)**
-  - JWT + bcrypt signup/login backed by PostgreSQL (`DATABASE_URL`) with resilient in-memory demo fallback.
+  - Instantly mutes your mic, hides both video feeds, and switches the screen to neutral study notes; resume cleanly when ready.
+- **🔄 Mobile & Desktop Friendly**
+  - Responsive dual-card layout, front/back camera switching, live photo sharing over WebRTC DataChannel, and custom secret room links (`?room=your-code`).
+- **🔐 Zero Login Required:** Direct anonymous calling (auth endpoints commented out by default).
 
 ---
 
@@ -27,18 +23,16 @@ Built for instant 1-on-1 video, audio, and disappearing text chat across desktop
 
 ```text
 private_video_call/
-├── server.js              # Express app & static/API router
+├── server.js              # Express server & auth/static routing
 ├── package.json           # Node.js dependencies
 ├── vercel.json            # Vercel deployment config
 ├── .env.example           # Environment variable template
 ├── api/
-│   ├── ai/chat.js         # Hybrid Ollama + Gemini AI companion endpoint
 │   └── auth/              # signup.js, login.js, me.js
 ├── lib/
 │   └── db.js              # PostgreSQL pool + in-memory fallback + JWT helpers
 └── public/
-    ├── index.html         # WebRTC stage, UI & voice engine
-    ├── images/            # Companion visuals
+    ├── index.html         # WebRTC stage, UI & P2P matchmaking engine
     └── js/                # Local cached PeerJS, MQTT, QR libraries
 ```
 
@@ -51,15 +45,10 @@ private_video_call/
 npm install
 ```
 
-### 2. Configure Environment
+### 2. Configure Environment (Optional)
 ```bash
 cp .env.example .env
-# Add GEMINI_API_KEY (and optional DATABASE_URL / JWT_SECRET) in .env
-```
-
-*(Optional)* For **100% free local AI**, install [Ollama](https://ollama.com) and pull Qwen:
-```bash
-ollama pull qwen2.5:3b
+# Add optional DATABASE_URL / JWT_SECRET in .env
 ```
 
 ### 3. Run Locally
@@ -67,12 +56,3 @@ ollama pull qwen2.5:3b
 node server.js
 ```
 Open **[http://localhost:3000](http://localhost:3000)** in your browser.
-
----
-
-## ☁️ Deploy to Vercel
-
-```bash
-npx vercel
-```
-Set `GEMINI_API_KEY` (and optional `DATABASE_URL`, `JWT_SECRET`) in your Vercel project environment variables.

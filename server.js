@@ -7,23 +7,20 @@ try {
   }
 } catch (_) {}
 
-const signupHandler = require('./api/auth/signup');
-const loginHandler = require('./api/auth/login');
-const meHandler = require('./api/auth/me');
-const aiChatHandler = require('./api/ai/chat');
+// Auth handlers commented out (zero-login anonymous calling mode)
+// const signupHandler = require('./api/auth/signup');
+// const loginHandler = require('./api/auth/login');
+// const meHandler = require('./api/auth/me');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// API Auth Routes
-app.all('/api/auth/signup', (req, res) => signupHandler(req, res));
-app.all('/api/auth/login', (req, res) => loginHandler(req, res));
-app.all('/api/auth/me', (req, res) => meHandler(req, res));
-
-// AI Companion Route
-app.all('/api/ai/chat', (req, res) => aiChatHandler(req, res));
+// API Auth Routes (commented out - not needed)
+// app.all('/api/auth/signup', (req, res) => signupHandler(req, res));
+// app.all('/api/auth/login', (req, res) => loginHandler(req, res));
+// app.all('/api/auth/me', (req, res) => meHandler(req, res));
 
 // Serve static assets from public/
 app.use(express.static(path.join(__dirname, 'public')));

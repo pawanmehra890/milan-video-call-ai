@@ -771,24 +771,6 @@
       border-radius: 16px;
     }
 
-    @keyframes riyaLiveSway {
-      0% { transform: scale(1.03) translate(0px, 0px) rotate(0deg); }
-      25% { transform: scale(1.05) translate(-2px, -2px) rotate(0.15deg); }
-      50% { transform: scale(1.04) translate(2px, -1.5px) rotate(-0.15deg); }
-      75% { transform: scale(1.055) translate(-1.5px, 1.5px) rotate(0.1deg); }
-      100% { transform: scale(1.03) translate(0px, 0px) rotate(0deg); }
-    }
-
-    @keyframes soundWave {
-      0% { height: 3px; }
-      100% { height: 13px; }
-    }
-
-    @keyframes subtitleFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* Omegle Label Tags */
     .omegle-tag {
       position: absolute;
@@ -2815,9 +2797,11 @@
           <span class="milan-brand-name">Milan (मिलन)</span>
           <span class="milan-tag-badge">Live 1-on-1 Video Chat ✨</span>
         </div>
+        <!-- Auth navbar pill commented out (zero-login anonymous mode)
         <div id="milan-user-pill">
           <button class="btn-auth-header" onclick="window.openAuthModal('signin')">🔑 Sign In / Register</button>
         </div>
+        -->
       </div>
     </header>
 
@@ -2940,50 +2924,6 @@
           <div class="omegle-card stranger-card" id="stranger-card">
             <!-- Canvas Rendering Engine for Stranger Video -->
             <canvas id="remote-canvas" class="omegle-canvas"></canvas>
-
-            <!-- AI Female Model (Riya) Video & Live Stream Stage -->
-            <div id="ai-video-stage" style="display:none; position:absolute; inset:0; width:100%; height:100%; border-radius:inherit; overflow:hidden; z-index:2; background:#0b1120;">
-              <img id="ai-avatar-img" src="/images/riya_live.jpg" alt="Riya Live Video" style="width:100%; height:100%; object-fit:cover; display:block; will-change:transform; transform:scale(1.03); animation:riyaLiveSway 10s ease-in-out infinite alternate; pointer-events:none;">
-              
-              <!-- Top Status Pills: Live HD & Speaking Indicator -->
-              <div style="position:absolute; top:12px; left:12px; right:12px; display:flex; align-items:center; justify-content:space-between; z-index:4; pointer-events:none;">
-                <!-- Speaking Indicator Pulse -->
-                <div id="ai-speaking-badge" style="display:none; align-items:center; gap:6px; background:rgba(236,72,153,0.92); padding:5px 12px; border-radius:14px; font-size:11.5px; font-weight:700; color:#fff; backdrop-filter:blur(8px); box-shadow:0 0 16px rgba(236,72,153,0.7);">
-                  <span>🗣️ Riya Speaking...</span>
-                  <span style="display:inline-flex; gap:2px; height:12px; align-items:flex-end;">
-                    <span style="width:2px; height:7px; background:#fff; border-radius:1px; animation:soundWave 0.4s infinite alternate;"></span>
-                    <span style="width:2px; height:13px; background:#fff; border-radius:1px; animation:soundWave 0.25s infinite alternate;"></span>
-                    <span style="width:2px; height:5px; background:#fff; border-radius:1px; animation:soundWave 0.5s infinite alternate;"></span>
-                  </span>
-                </div>
-
-                <!-- Live HD Quality Pill -->
-                <div style="margin-left:auto; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,0.65); padding:4px 10px; border-radius:14px; font-size:11px; color:#fff; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.15);">
-                  <span style="width:7px; height:7px; background:#22c55e; border-radius:50%; box-shadow:0 0 8px #22c55e;"></span>
-                  <span style="font-weight:600; font-family:'JetBrains Mono',monospace;">LIVE • HD</span>
-                </div>
-              </div>
-
-              <!-- Live Floating Subtitles on Riya Video -->
-              <div id="ai-subtitles-box" style="display:none; position:absolute; bottom:64px; left:12px; right:12px; z-index:10; background:rgba(15,23,42,0.92); backdrop-filter:blur(14px); border:1px solid rgba(244,63,94,0.45); border-radius:14px; padding:10px 14px; color:#fff; font-size:13px; font-weight:600; line-height:1.4; box-shadow:0 8px 30px rgba(0,0,0,0.6); text-align:center; pointer-events:none; animation:subtitleFadeIn 0.25s ease;">
-                <span id="ai-subtitles-text"></span>
-              </div>
-
-              <!-- Bottom Profile Tag & Interactive Voice Audio Toggle -->
-              <div style="position:absolute; bottom:14px; left:14px; right:14px; display:flex; align-items:center; justify-content:space-between; z-index:4;">
-                <div style="background:rgba(15,23,42,0.85); backdrop-filter:blur(10px); padding:6px 14px; border-radius:18px; border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; gap:9px; box-shadow:0 8px 24px rgba(0,0,0,0.4); pointer-events:none;">
-                  <span style="font-size:16px;">🌸</span>
-                  <div style="display:flex; flex-direction:column;">
-                    <span style="font-size:12.5px; font-weight:700; color:#fff; line-height:1.2;">Riya, 21</span>
-                    <span style="font-size:10.5px; color:#38bdf8; font-weight:500;">Delhi • Active Now</span>
-                  </div>
-                </div>
-                <button type="button" id="ai-audio-badge" onclick="window.toggleRiyaVoiceAudio()" style="background:rgba(15,23,42,0.85); backdrop-filter:blur(8px); padding:6px 12px; border-radius:16px; font-size:11.5px; font-weight:700; color:#22c55e; border:1px solid rgba(34,197,94,0.4); display:inline-flex; align-items:center; gap:6px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.3); transition:all 0.2s;" title="Tap to test or unmute Riya voice">
-                  <span id="ai-audio-icon">🔊</span>
-                  <span id="ai-audio-label">Voice ON</span>
-                </button>
-              </div>
-            </div>
 
             <!-- Stranger Tag Badge -->
             <div class="omegle-tag stranger-tag" id="stranger-tag">
@@ -3724,8 +3664,9 @@
   <script>
 
     // =========================================================================
-    // MILAN (मिलन) POSTGRESQL AUTHENTICATION CLIENT ENGINE
+    // MILAN (मिलन) POSTGRESQL AUTHENTICATION CLIENT ENGINE (COMMENTED OUT)
     // =========================================================================
+    /*
     var currentUser = null;
 
     function initAuthStatus() {
@@ -3937,6 +3878,7 @@
     window.handleDemoLogin = handleDemoLogin;
     window.logoutUser = logoutUser;
     window.initAuthStatus = initAuthStatus;
+    */
 
     // WhatsApp-grade SDP Engine: Enable Opus In-Band Forward Error Correction (FEC) & Discontinuous Transmission (DTX)
     (function initSDPPatch() {
@@ -4327,13 +4269,7 @@
 
     // URL Parsing on startup
     window.addEventListener("DOMContentLoaded", () => {
-      // Pre-warm SpeechSynthesis voices for AI Model (Riya)
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
-
-      initAuthStatus();
+      // initAuthStatus(); // Auth disabled (anonymous mode)
       const urlParams = new URLSearchParams(window.location.search);
       const roomParam = urlParams.get("room");
       const modeParam = urlParams.get("mode");
@@ -4371,7 +4307,7 @@
 
     // Start Call or Chat Session
     async function initiateSession(mode) {
-      // Auto-assign Guest profile if not signed in for instant 1-click calling
+      /* Auth disabled — direct anonymous calling without login/guest state
       if (!currentUser) {
         currentUser = {
           id: "guest_" + Date.now(),
@@ -4381,6 +4317,7 @@
         try { localStorage.setItem("milan_auth_user", JSON.stringify(currentUser)); } catch(e) {}
         renderAuthNavbar();
       }
+      */
       sessionMode = mode;
       const input = document.getElementById("room-input");
       let room = input ? input.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "") : "";
@@ -4601,13 +4538,6 @@
     let lastSkipTime = 0;
     const STRANGER_POOL_TOPIC = "pvmeet/v4/milan_stranger_pool_v3";
 
-    // AI Companion (Riya) State
-    let isAiPartner = false;
-    let aiChatHistory = [];
-    let aiMatchTimeout = null;
-    let isAiSpeaking = false;
-    let aiCanvasAnimFrame = null;
-
     // =========================================================================
     // MILAN HIGH-CLARITY CANVAS VIDEO ENGINE (60 FPS & HARDWARE ACCELERATED)
     // =========================================================================
@@ -4660,12 +4590,7 @@
 
         // 2. Render Stranger Video (Canvas)
         if (remoteCanvas && remoteCtx && remoteVideo) {
-          if (isAiPartner) {
-            const radar = document.getElementById("stranger-radar-overlay");
-            if (radar && radar.style.display !== "none") radar.style.display = "none";
-            const camOff = document.getElementById("partner-cam-off");
-            if (camOff && camOff.style.display !== "none") camOff.style.display = "none";
-          } else if (remoteVideo.readyState >= 2 && !remoteVideo.paused && isConnected) {
+          if (remoteVideo.readyState >= 2 && !remoteVideo.paused && isConnected) {
             drawVideoToCanvas(remoteVideo, remoteCanvas, remoteCtx, false);
             const radar = document.getElementById("stranger-radar-overlay");
             if (radar && radar.style.display !== "none") radar.style.display = "none";
@@ -4719,14 +4644,6 @@
 
 
     function enterSearchingState(statusText) {
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-      if (isAiPartner) {
-        disconnectAiPartner();
-      }
-
       isSearching = true;
 
       // 1. Immediately clear & pause remote video (prevents frozen face)
@@ -4740,10 +4657,6 @@
         try { remoteAudio.pause(); } catch(e){}
         remoteAudio.srcObject = null;
       }
-
-      // Hide AI stage if active
-      const aiStage = document.getElementById("ai-video-stage");
-      if (aiStage) aiStage.style.display = "none";
 
       // 2. Activate Stranger Radar Overlay
       const radar = document.getElementById("stranger-radar-overlay");
@@ -4808,16 +4721,8 @@
     function findNextStranger() {
       console.log("[Milan] findNextStranger triggered by user");
 
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-      if (isAiPartner) {
-        disconnectAiPartner();
-      }
-
-      // 1. Notify current partner (if human stranger)
-      if (partnerPeerId && partnerPeerId !== "ai_riya_bot") {
+      // 1. Notify current partner (if connected)
+      if (partnerPeerId) {
         try {
           sendSignaling({ type: "peer_next", id: myPeerId, to: partnerPeerId });
           sendDataPacket({ type: "peer_next" });
@@ -4850,14 +4755,6 @@
     function handlePartnerSkipped() {
       console.log("[Milan] Partner skipped or disconnected");
 
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-      if (isAiPartner) {
-        disconnectAiPartner();
-      }
-
       const prevPartner = partnerPeerId;
 
       // 1. Cleanly teardown current WebRTC session
@@ -4883,11 +4780,6 @@
         lastSkipTime = Date.now();
       }
 
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-
       isSearching = true;
 
       // Subscribe to stranger pool topic
@@ -4906,14 +4798,6 @@
           broadcastSearchPing();
         }
       }, 1500);
-
-      // Auto-fallback to AI Companion (Riya) if no real human matches within 3.5s
-      aiMatchTimeout = setTimeout(() => {
-        if (isSearching && !isConnected && !partnerPeerId) {
-          console.log("[Matchmaker] No stranger found in pool within 3.5s -> Auto connecting with AI Model (Riya)...");
-          connectToAiPartner();
-        }
-      }, 3500);
     }
 
     function broadcastSearchPing() {
@@ -4937,13 +4821,6 @@
     }
 
     function joinMatchedRoom(room, peerId, isCaller) {
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-      if (isAiPartner) {
-        disconnectAiPartner();
-      }
       if (searchInterval) {
         clearInterval(searchInterval);
         searchInterval = null;
@@ -4968,361 +4845,6 @@
         setTimeout(() => {
           startCallOnce();
         }, 350);
-      }
-    }
-
-    // =========================================================================
-    // AI COMPANION MODEL (RIYA, 21 - DELHI) VIDEO ENGINE & TTS
-    // =========================================================================
-    function connectToAiPartner() {
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-      if (searchInterval) {
-        clearInterval(searchInterval);
-        searchInterval = null;
-      }
-
-      isSearching = false;
-      isConnected = true;
-      isAiPartner = true;
-      partnerPeerId = "ai_riya_bot";
-      aiChatHistory = [];
-
-      // 1. Hide searching radar overlay
-      const radar = document.getElementById("stranger-radar-overlay");
-      if (radar) radar.style.display = "none";
-
-      // 2. Show AI video stage inside stranger-card
-      const aiStage = document.getElementById("ai-video-stage");
-      if (aiStage) aiStage.style.display = "block";
-
-      // 3. Update Stranger tag badge to show Riya
-      const strangerTag = document.getElementById("stranger-tag");
-      if (strangerTag) {
-        strangerTag.innerHTML = `<span class="tag-dot online" id="stranger-tag-dot"></span><span>🌸 Riya, 21</span>`;
-      }
-
-      // 4. Enable chat input with custom placeholder
-      const chatInput = document.getElementById("chat-input");
-      if (chatInput) {
-        chatInput.disabled = false;
-        chatInput.placeholder = "Talk on mic or type to Riya...";
-      }
-
-      // 5. Open chat panel on desktop screens
-      if (sessionMode !== "chat_only" && window.innerWidth >= 860) {
-        const chatPanel = document.getElementById("chat-panel");
-        if (chatPanel) chatPanel.style.display = "flex";
-      }
-
-      updateStatus(true, "🟢 Connected with Riya (Voice & Video Active)");
-      startCallDurationTimer();
-      appendSystemMessage("🌸 Connected with Riya (21, Delhi)! Voice audio is ON 🔊");
-
-      // 6. Start real-time 60 FPS live video avatar
-      startAiAvatarRenderer();
-
-      // 7. Start live microphone speech recognition (user can just talk into laptop mic)
-      startUserVoiceRecognition();
-
-      // 8. Trigger initial natural greeting & SPEAK OUT LOUD with female voice!
-      setTimeout(() => {
-        if (isAiPartner && isConnected) {
-          const greeting = "Heyy! Finally connect hua! Kaise ho tum? Kahan se ho waise? 🌸";
-          appendChatMessage(greeting, "stranger");
-          aiChatHistory.push({ sender: "stranger", text: greeting });
-          speakRiyaVoice(greeting);
-        }
-      }, 1000);
-    }
-
-    function disconnectAiPartner() {
-      isAiPartner = false;
-      isAiSpeaking = false;
-      aiChatHistory = [];
-
-      stopUserVoiceRecognition();
-      hideLiveSubtitle();
-
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-
-      if (aiAvatarTransitionTimer) {
-        clearTimeout(aiAvatarTransitionTimer);
-        aiAvatarTransitionTimer = null;
-      }
-
-      if (window.speechSynthesis) {
-        try { window.speechSynthesis.cancel(); } catch(e) {}
-      }
-
-      if (aiCanvasAnimFrame) {
-        cancelAnimationFrame(aiCanvasAnimFrame);
-        aiCanvasAnimFrame = null;
-      }
-
-      const aiStage = document.getElementById("ai-video-stage");
-      if (aiStage) aiStage.style.display = "none";
-
-      const speakingBadge = document.getElementById("ai-speaking-badge");
-      if (speakingBadge) speakingBadge.style.display = "none";
-
-      const strangerTag = document.getElementById("stranger-tag");
-      if (strangerTag) {
-        strangerTag.innerHTML = `<span class="tag-dot" id="stranger-tag-dot"></span><span>Stranger</span>`;
-      }
-    }
-
-    // =========================================================================
-    // PHOTOREALISTIC LIVE VIDEO FEED & AUTHENTIC VOICE/CHAT ENGINE FOR RIYA
-    // =========================================================================
-    let aiAvatarTransitionTimer = null;
-    let riyaVoice = null;
-    let isRiyaVoiceMuted = false;
-    let aiSpeechRecognizer = null;
-
-    function loadRiyaVoices() {
-      if (!("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return;
-
-      riyaVoice = voices.find(v => 
-        (v.lang.includes("hi") || v.lang.includes("IN") || v.lang.includes("in")) && 
-        (v.name.toLowerCase().includes("female") || v.name.toLowerCase().includes("lekha") || v.name.toLowerCase().includes("kalyani") || v.name.toLowerCase().includes("veena") || v.name.toLowerCase().includes("google"))
-      ) || voices.find(v => 
-        v.lang.startsWith("en") && 
-        (v.name.toLowerCase().includes("female") || v.name.toLowerCase().includes("samantha") || v.name.toLowerCase().includes("karen") || v.name.toLowerCase().includes("victoria") || v.name.toLowerCase().includes("zira"))
-      ) || voices.find(v => v.lang.startsWith("hi")) || voices.find(v => v.lang.startsWith("en")) || voices[0];
-    }
-
-    if ("speechSynthesis" in window) {
-      loadRiyaVoices();
-      window.speechSynthesis.onvoiceschanged = loadRiyaVoices;
-    }
-
-    function speakRiyaVoice(text) {
-      if (isRiyaVoiceMuted || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-
-        const clean = text
-          .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
-          .replace(/[#*_~`\n]/g, ' ')
-          .trim();
-
-        if (!clean) return;
-
-        showLiveSubtitle("🌸 " + clean);
-
-        const utter = new SpeechSynthesisUtterance(clean);
-        utter.rate = 0.95;
-        utter.pitch = 1.15;
-
-        if (!riyaVoice) loadRiyaVoices();
-        if (riyaVoice) {
-          utter.voice = riyaVoice;
-          utter.lang = riyaVoice.lang;
-        }
-
-        const speakingBadge = document.getElementById("ai-speaking-badge");
-        utter.onstart = () => {
-          if (speakingBadge) speakingBadge.style.display = "inline-flex";
-        };
-        utter.onend = () => {
-          if (speakingBadge) speakingBadge.style.display = "none";
-          setTimeout(hideLiveSubtitle, 2500);
-        };
-        utter.onerror = () => {
-          if (speakingBadge) speakingBadge.style.display = "none";
-        };
-
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        console.warn("[TTS] Error:", e);
-      }
-    }
-
-    function showLiveSubtitle(text) {
-      const box = document.getElementById("ai-subtitles-box");
-      const txt = document.getElementById("ai-subtitles-text");
-      if (box && txt) {
-        txt.innerText = text;
-        box.style.display = "block";
-      }
-    }
-
-    function hideLiveSubtitle() {
-      const box = document.getElementById("ai-subtitles-box");
-      if (box) box.style.display = "none";
-    }
-
-    window.toggleRiyaVoiceAudio = function() {
-      const icon = document.getElementById("ai-audio-icon");
-      const label = document.getElementById("ai-audio-label");
-      if (isRiyaVoiceMuted) {
-        isRiyaVoiceMuted = false;
-        if (icon) icon.innerText = "🔊";
-        if (label) label.innerText = "Voice ON";
-        speakRiyaVoice("Heyy! Ab meri awaz sunai de rahi hai na? 🌸");
-      } else {
-        speakRiyaVoice("Heyy! Main bilkul clearly bol rahi hu, kaise ho tum? ✨");
-      }
-    };
-
-    function startUserVoiceRecognition() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        console.log("[Voice Rec] SpeechRecognition not supported in this browser, relying on text input.");
-        return;
-      }
-
-      try {
-        if (aiSpeechRecognizer) {
-          aiSpeechRecognizer.abort();
-          aiSpeechRecognizer = null;
-        }
-
-        aiSpeechRecognizer = new SpeechRec();
-        aiSpeechRecognizer.continuous = true;
-        aiSpeechRecognizer.interimResults = false;
-        aiSpeechRecognizer.lang = "hi-IN";
-
-        aiSpeechRecognizer.onresult = (e) => {
-          if (!isAiPartner || !isConnected) return;
-          const lastIndex = e.results.length - 1;
-          const transcript = e.results[lastIndex][0].transcript.trim();
-          if (transcript) {
-            console.log("[Mic Voice Input]:", transcript);
-            appendChatMessage(transcript, "mine");
-            handleAiChatMessage(transcript);
-          }
-        };
-
-        aiSpeechRecognizer.onerror = (e) => {
-          console.warn("[Voice Rec Warning]:", e.error);
-        };
-
-        aiSpeechRecognizer.onend = () => {
-          if (isAiPartner && isConnected) {
-            try { aiSpeechRecognizer.start(); } catch(e) {}
-          }
-        };
-
-        aiSpeechRecognizer.start();
-        console.log("[Milan Voice Engine] Microphone Voice Recognition active for AI conversation!");
-      } catch(e) {
-        console.warn("[Voice Rec Init Failed]:", e);
-      }
-    }
-
-    function stopUserVoiceRecognition() {
-      if (aiSpeechRecognizer) {
-        try { aiSpeechRecognizer.abort(); } catch(e) {}
-        aiSpeechRecognizer = null;
-      }
-    }
-
-    function startAiAvatarRenderer() {
-      if (aiAvatarTransitionTimer) {
-        clearTimeout(aiAvatarTransitionTimer);
-        aiAvatarTransitionTimer = null;
-      }
-
-      const avatarImg = document.getElementById("ai-avatar-img");
-      if (!avatarImg) return;
-
-      // Start with friendly greeting selfie
-      avatarImg.src = "/images/riya_wave.jpg";
-
-      // Transition smoothly after 3.2s to live bedroom video call
-      aiAvatarTransitionTimer = setTimeout(() => {
-        if (isAiPartner && isConnected) {
-          avatarImg.src = "/images/riya_live.jpg";
-        }
-      }, 3200);
-
-      console.log("[Milan AI] Riya Live Video avatar active (GPU-Composited, 0% CPU)");
-    }
-
-    // AI Chat & Voice Messaging Handler with Gemini API & Authentic Human Texting
-    async function handleAiChatMessage(userText) {
-      aiChatHistory.push({ sender: "you", text: userText });
-
-      // Append natural typing indicator
-      const chatBox = document.getElementById("chat-messages");
-      const typingId = "ai-typing-indicator-" + Date.now();
-      if (chatBox) {
-        const typingEl = document.createElement("div");
-        typingEl.id = typingId;
-        typingEl.className = "chat-bubble stranger";
-        typingEl.style.cssText = "font-style:italic; opacity:0.85; font-size:12px; display:inline-flex; align-items:center; gap:6px;";
-        typingEl.innerHTML = `<span>🌸 Riya is replying...</span>`;
-        chatBox.appendChild(typingEl);
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }
-
-      const controller = new AbortController();
-      const clientTimeout = setTimeout(() => controller.abort(), 7500);
-
-      try {
-        const res = await fetch("/api/ai/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: userText,
-            history: aiChatHistory
-          }),
-          signal: controller.signal
-        });
-        clearTimeout(clientTimeout);
-
-        let data = {};
-        if (res.ok) {
-          data = await res.json();
-        }
-        const reply = data.reply || "arre haha sahi me? aur batao apne baare me! 🙈";
-
-        // Natural typing pause (400ms)
-        setTimeout(() => {
-          const typingEl = document.getElementById(typingId);
-          if (typingEl) typingEl.remove();
-
-          if (isAiPartner && isConnected) {
-            appendChatMessage(reply, "stranger");
-            aiChatHistory.push({ sender: "stranger", text: reply });
-            speakRiyaVoice(reply);
-
-            if (data.photo) {
-              setTimeout(() => {
-                if (isAiPartner && isConnected) {
-                  appendChatPhoto(data.photo, "stranger");
-                }
-              }, 300);
-            }
-          }
-        }, 400);
-      } catch (err) {
-        clearTimeout(clientTimeout);
-        console.warn("[AI Chat Handler Warning]:", err);
-        const typingEl = document.getElementById(typingId);
-        if (typingEl) typingEl.remove();
-
-        if (isAiPartner && isConnected) {
-          const fallbackReplies = [
-            "arre haha sach me? aur suno na, kahan se ho tum waise? 🙈",
-            "hnn bilkul haha! late night tak jaagte ho kya roz? ✨",
-            "tum bohot sweet ho yaar waise haha, aur batao kuch apne baare me? 🌸",
-            "arre network thoda slow ho gaya tha haha, kya bol rahe the? 😂"
-          ];
-          const fallbackReply = fallbackReplies[Math.floor(Math.random() * fallbackReplies.length)];
-          appendChatMessage(fallbackReply, "stranger");
-          aiChatHistory.push({ sender: "stranger", text: fallbackReply });
-          speakRiyaVoice(fallbackReply);
-        }
       }
     }
 
@@ -8024,64 +7546,7 @@
       }
     }
 
-    async function askGeminiCustom() {
-      const promptInp = document.getElementById("gemini-custom-prompt");
-      const keyInp = document.getElementById("gemini-api-key");
-      const resultBox = document.getElementById("gemini-result");
-      if (!promptInp || !promptInp.value.trim() || !resultBox) return;
-
-      const prompt = promptInp.value.trim();
-      const apiKey = keyInp ? keyInp.value.trim() : "";
-
-      resultBox.innerHTML = "⏳ AI thinking with love & care...";
-      resultBox.style.display = "block";
-
-      if (!apiKey) {
-        setTimeout(() => {
-          resultBox.innerHTML = `
-            <div style="font-weight:700; color:#c084fc; margin-bottom:6px;">✨ AI Companion Insight:</div>
-            <p style="font-size:12.5px; color:#f1f5f9; line-height:1.6;">
-              For "<b>${escapeHtml(prompt)}</b>": The most romantic experiences come from small, thoughtful details.
-              Focus on setting a relaxed mood, exchanging honest feelings, and creating an element of surprise that shows you truly listen to what makes your partner smile.
-            </p>
-            <p style="font-size:11px; color:#94a3b8; margin-top:6px;">💡 Tip: Add your Google Gemini API key above for live deep AI responses!</p>
-          `;
-        }, 600);
-        return;
-      }
-
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{
-                text: `You are a warm, thoughtful, creative AI relationship assistant for couples. Answer this prompt authentically and poetically in Hinglish/English with sweet, practical ideas: ${prompt}`
-              }]
-            }]
-          })
-        });
-        const data = await res.json();
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Could not generate response. Please check your API key.";
-        resultBox.innerHTML = `
-          <div style="font-weight:700; color:#c084fc; margin-bottom:6px;">✨ Gemini AI Answer:</div>
-          <div style="font-size:12.5px; color:#f1f5f9; line-height:1.6;">${reply.replace(/\n/g, '<br>')}</div>
-        `;
-      } catch (err) {
-        resultBox.innerHTML = `<span style="color:#ef4444;">AI Error: ${err.message}</span>`;
-      }
-    }
-
     function cleanupSession() {
-      if (aiMatchTimeout) {
-        clearTimeout(aiMatchTimeout);
-        aiMatchTimeout = null;
-      }
-      if (isAiPartner) {
-        disconnectAiPartner();
-      }
-
       if (canvasAnimFrame) {
         cancelAnimationFrame(canvasAnimFrame);
         canvasAnimFrame = null;
@@ -8807,21 +8272,12 @@
 
       appendChatMessage(text, "mine");
       input.value = "";
-
-      if (isAiPartner) {
-        handleAiChatMessage(text);
-      } else {
-        sendDataPacket({ type: "chat", text: text });
-      }
+      sendDataPacket({ type: "chat", text: text });
     }
 
     function sendQuickEmoji(emoji) {
       appendChatMessage(emoji, "mine");
-      if (isAiPartner) {
-        handleAiChatMessage(emoji);
-      } else {
-        sendDataPacket({ type: "chat", text: emoji });
-      }
+      sendDataPacket({ type: "chat", text: emoji });
     }
 
     function handlePhotoUpload(event) {
@@ -9379,9 +8835,7 @@
     }
   </script>
 
-  <!-- ========================================================================= -->
-  <!-- MILAN AUTH MODAL (SIGN IN / SIGN UP WITH POSTGRESQL BACKEND) -->
-  <!-- ========================================================================= -->
+  <!-- MILAN AUTH MODAL COMMENTED OUT (NOT NEEDED)
   <div class="auth-modal-backdrop" id="auth-modal" style="display:none;" onclick="closeAuthModal(event)">
     <div class="auth-card" onclick="event.stopPropagation()">
       <div class="auth-header">
@@ -9394,13 +8848,11 @@
 
       <div class="auth-alert" id="auth-alert" style="display:none;"></div>
 
-      <!-- Auth Tabs -->
       <div class="auth-tabs">
         <button class="auth-tab active" id="tab-btn-signin" onclick="switchAuthTab('signin')">🔑 Sign In</button>
         <button class="auth-tab" id="tab-btn-signup" onclick="switchAuthTab('signup')">📝 Create Account</button>
       </div>
 
-      <!-- Sign In Form -->
       <form id="form-signin" onsubmit="handleSignInSubmit(event)">
         <div class="auth-field">
           <label>Email or Username</label>
@@ -9415,7 +8867,6 @@
         </button>
       </form>
 
-      <!-- Sign Up Form -->
       <form id="form-signup" style="display:none;" onsubmit="handleSignUpSubmit(event)">
         <div class="auth-field">
           <label>Your Name</label>
@@ -9434,7 +8885,6 @@
         </button>
       </form>
 
-      <!-- Fast Demo Login Button for Instant 1-Tap Testing -->
       <div class="auth-divider">
         <span>OR</span>
       </div>
@@ -9447,6 +8897,7 @@
       </div>
     </div>
   </div>
+  -->
 
 </body>
 
